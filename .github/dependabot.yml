@@ -7,6 +7,11 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # typescript-eslint 8.x does not support TypeScript 7 yet (it refuses to run under it),
+      # so a major bump breaks `pnpm lint`. Minor and patch updates within 6.x still come.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore
   - package-ecosystem: github-actions
