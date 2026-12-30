@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & showcase
+    url: https://github.com/StanleyChanH/stopbits/discussions
+    about: Ask how to do something, share a preset or a firmware snippet, or show off your bench setup.
+  - name: Protocol reference
+    url: https://github.com/StanleyChanH/stopbits/blob/main/docs/protocols.md
+    about: Byte-level specs of every parser — check here first if a stream does not plot.

@@ -1,0 +1,331 @@
+/* Reset + base typography + shared primitives. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Thin, themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- Shared primitives ----------------------------------------------------- */
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.label-caps {
+  font-size: var(--fs-caption);
+  font-weight: var(--w-emphasize);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.sb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+  color: var(--fg);
+  font-size: var(--fs-small);
+  font-weight: var(--w-emphasize);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.sb-btn:hover {
+  background: var(--surface-3);
+  border-color: var(--fg-faint);
+}
+.sb-btn:active {
+  transform: translateY(1px);
+}
+.sb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.sb-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.sb-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.sb-btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(1.08);
+}
+
+.sb-btn--danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 50%, transparent);
+}
+.sb-btn--danger:hover {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.sb-btn--icon {
+  width: 30px;
+  padding: 0;
+}
+.sb-btn--sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: var(--fs-caption);
+}
+.sb-btn--sm.sb-btn--icon {
+  width: 24px;
+}
+.sb-btn--block {
+  width: 100%;
+}
+
+.sb-input,
+.sb-select,
+.sb-textarea {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-2);
+  background: var(--surface-2);
+  color: var(--fg);
+  font-size: var(--fs-small);
+  min-width: 0;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.sb-input:hover,
+.sb-select:hover,
+.sb-textarea:hover {
+  border-color: var(--fg-faint);
+}
+.sb-input:focus,
+.sb-select:focus,
+.sb-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.sb-input::placeholder,
+.sb-textarea::placeholder {
+  color: var(--fg-faint);
+}
+.sb-input:disabled,
+.sb-select:disabled,
+.sb-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sb-input.mono,
+.sb-select.mono,
+.sb-textarea.mono {
+  font-size: var(--fs-body);
+}
+.sb-select {
+  padding-right: 24px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%),
+    linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 12px) 13px,
+    calc(100% - 8px) 13px;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+.sb-textarea {
+  height: auto;
+  padding: 8px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.sb-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.sb-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.sb-row--between {
+  justify-content: space-between;
+}
+.sb-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+input[type='range'] {
+  height: 24px;
+}
+
+/* LED: a tiny lamp. data-on lights it; the color comes from --led. */
+.sb-led {
+  --led: var(--fg-faint);
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fg-faint);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+  transition:
+    background var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+.sb-led[data-on='true'] {
+  background: var(--led);
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--led) 70%, transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.sb-led--rx {
+  --led: var(--rx);
+}
+.sb-led--tx {
+  --led: var(--tx);
+}
+.sb-led--ok {
+  --led: var(--success);
+}
+.sb-led--warn {
+  --led: var(--warn);
+}
+
+.sb-kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r-1);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  line-height: 16px;
+  color: var(--fg-muted);
+}
+
+.sb-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+  background: var(--surface-1);
+}
+.sb-tab {
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-1);
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  font-weight: var(--w-emphasize);
+}
+.sb-tab:hover {
+  color: var(--fg);
+}
+.sb-tab[aria-selected='true'] {
+  background: var(--surface-3);
+  color: var(--fg);
+}
+
+/* Scanline overlay in CRT mode. Static — no flicker, nothing to trigger photosensitivity. */
+[data-crt='on'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+[data-crt='on'] .mono {
+  text-shadow: 0 0 6px rgba(125, 255, 168, 0.35);
+}

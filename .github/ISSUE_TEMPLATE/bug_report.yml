@@ -1,0 +1,84 @@
+name: Bug report
+description: Something does not behave the way it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a report.
+        Serial bugs are usually about the exact bytes on the wire — a hex sample from the
+        Terminal's **Hex** view is worth a thousand words.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect an ESP32 at 921600 8N1
+        2. Protocol: Auto-detect
+        3. Send "START\n" from the Send panel
+        4. Scope stays empty
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Other (say which in "What happened")
+    validations:
+      required: true
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: Browser version
+      placeholder: e.g. 143.0.7499.40 (chrome://version)
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: e.g. Windows 11, macOS 15, Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and serial settings
+      placeholder: e.g. ESP32-S3 via CH340, 921600 8N1, protocol JustFloat
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Data sample
+      description: A few lines of text, a hex dump, or a screenshot of the Terminal view.
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Anything red in DevTools (F12 → Console)?
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where were you running it?
+      options:
+        - GitHub Pages (the online build)
+        - Built from source (mention the commit in "What happened")
+    validations:
+      required: true

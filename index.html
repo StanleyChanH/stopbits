@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>StopBits — Serial Oscilloscope &amp; Debugger</title>
+    <meta
+      name="description"
+      content="Zero-install serial oscilloscope and debugger for microcontrollers and sensors. Web Serial, worker-thread parsing, bilingual (中文 / English), open source."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0f1214" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta property="og:title" content="StopBits — Serial Oscilloscope & Debugger" />
+    <meta
+      property="og:description"
+      content="Zero-install, bilingual, open-source serial oscilloscope and debugger for MCU and sensor work."
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      /* Boot state: replaced the moment React mounts. Doubles as the loading indicator. */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0f1214;
+        color: #e6e9ec;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: 'IBM Plex Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+      }
+      #boot .frame {
+        width: 240px;
+        height: 64px;
+      }
+      #boot .frame path {
+        fill: none;
+        stroke-width: 3;
+        stroke-linejoin: round;
+        stroke-linecap: square;
+      }
+      #boot .frame .wave {
+        stroke: #e6e9ec;
+        stroke-dasharray: 600;
+        stroke-dashoffset: 600;
+        animation: sweep 900ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      #boot .frame .stop {
+        stroke: #f5a623;
+        stroke-dasharray: 40;
+        stroke-dashoffset: 40;
+        animation: sweep 250ms ease-out 750ms forwards;
+      }
+      #boot .word {
+        margin-top: 12px;
+        text-align: center;
+        letter-spacing: 0.08em;
+        font-size: 13px;
+        color: #8b949e;
+        opacity: 0;
+        animation: fade 300ms ease-out 700ms forwards;
+      }
+      @keyframes sweep {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes fade {
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .frame .wave,
+        #boot .frame .stop,
+        #boot .word {
+          animation-duration: 1ms;
+          animation-delay: 0ms;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot" aria-hidden="true">
+      <div>
+        <svg class="frame" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            class="wave"
+            d="M2 8 H5 V24 H7.5 V8 H10 V24 H12.5 V8 H15 V24 H17.5 V8 H20 V24 H22.5 V8 H25 V24 H27.5 V8"
+          />
+          <path class="stop" d="M27.5 8 H30" />
+        </svg>
+        <div class="word">STOPBITS</div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

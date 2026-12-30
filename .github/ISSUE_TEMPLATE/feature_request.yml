@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest a protocol, a view, or anything else that would make debugging easier
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem you are trying to solve
+      description: What are you debugging, and what is awkward about it today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried
+      description: Other tools, workarounds, firmware-side changes…
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Related hardware or protocol (optional)
+      placeholder: e.g. Modbus RTU power meter, CAN adapter, BLE module
+
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to implement this and open a pull request.

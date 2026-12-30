@@ -1,0 +1,179 @@
+/*
+ * StopBits design tokens — "bench instrument".
+ * Dark default: a powder-coated front panel. Light: the lab-bench beige of classic HP gear.
+ * Every tunable lives here; components consume variables only.
+ */
+:root {
+  color-scheme: dark;
+
+  /* ---- Type ---------------------------------------------------------------- */
+  --font-ui:
+    'IBM Plex Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    'Noto Sans SC', system-ui, sans-serif;
+  --font-mono:
+    'IBM Plex Mono', 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', Menlo,
+    'Microsoft YaHei UI', monospace;
+
+  --fs-caption: 11px;
+  --fs-small: 12.5px;
+  --fs-body: 13.5px;
+  --fs-emphasis: 15px;
+  --fs-readout: 20px;
+  --fs-big: 32px;
+  --fs-huge: 48px;
+
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+  --tracking-caps: 0.08em;
+  --w-read: 400;
+  --w-emphasize: 500;
+  --w-announce: 600;
+
+  /* ---- Surfaces (dark) ----------------------------------------------------- */
+  --bg: #0f1214;
+  --surface-1: #15191d;
+  --surface-2: #1b2026;
+  --surface-3: #232a31;
+  --fg: #e6e9ec;
+  --fg-muted: #8b949e;
+  --fg-faint: #5c6670;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --grid: rgba(255, 255, 255, 0.06);
+  --grid-strong: rgba(255, 255, 255, 0.12);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --selection: rgba(245, 166, 35, 0.28);
+
+  /* ---- Accent: the amber power LED (≤ 2 visible uses per screen) ----------- */
+  --accent: #f5a623;
+  --accent-text: #f5a623;
+  --on-accent: #1a1200;
+  --accent-dim: rgba(245, 166, 35, 0.16);
+
+  /* ---- Semantic ------------------------------------------------------------ */
+  --success: #3ecf8e;
+  --warn: #f5a623;
+  --danger: #ef5b5b;
+  --info: #8b949e;
+  --rx: #3ecf8e;
+  --tx: #f5a623;
+
+  /* ---- Scope face ---------------------------------------------------------- */
+  --scope-bg: #0b0e10;
+  --scope-glow: 0.35;
+
+  /* ---- Geometry & motion --------------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --r-1: 4px;
+  --r-2: 6px;
+  --r-3: 10px;
+  --topbar-h: 48px;
+  --status-h: 28px;
+  --side-w: 320px;
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- Light: lab-bench beige ------------------------------------------------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f4f3ef;
+  --surface-1: #fbfaf7;
+  --surface-2: #ffffff;
+  --surface-3: #ebe9e3;
+  --fg: #1c1f23;
+  --fg-muted: #5b6470;
+  --fg-faint: #8a919b;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --grid: rgba(0, 0, 0, 0.07);
+  --grid-strong: rgba(0, 0, 0, 0.14);
+  --shadow: 0 8px 24px rgba(20, 24, 30, 0.12);
+  --selection: rgba(232, 149, 26, 0.25);
+
+  --accent: #e8951a;
+  --accent-text: #9a5b00;
+  --on-accent: #1a1200;
+  --accent-dim: rgba(232, 149, 26, 0.14);
+
+  --success: #1f9d62;
+  --warn: #b86e00;
+  --danger: #d43f3f;
+  --info: #5b6470;
+  --rx: #1f9d62;
+  --tx: #b86e00;
+
+  --scope-bg: #ffffff;
+  --scope-glow: 0;
+}
+
+/* ---- CRT phosphor mode (forces dark; toggle in the theme menu or ↑↑↓↓←→←→BA) */
+[data-crt='on'] {
+  color-scheme: dark;
+
+  --bg: #0c0f0d;
+  --surface-1: #111612;
+  --surface-2: #161c17;
+  --surface-3: #1d251e;
+  --fg: #d9f5dd;
+  --fg-muted: #86b08c;
+  --fg-faint: #557a5b;
+  --border: rgba(125, 255, 168, 0.1);
+  --border-strong: rgba(125, 255, 168, 0.2);
+  --grid: rgba(125, 255, 168, 0.08);
+  --grid-strong: rgba(125, 255, 168, 0.16);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --selection: rgba(125, 255, 168, 0.25);
+
+  --accent: #7dffa8;
+  --accent-text: #7dffa8;
+  --on-accent: #06280f;
+  --accent-dim: rgba(125, 255, 168, 0.14);
+
+  --success: #7dffa8;
+  --warn: #b6ff7d;
+  --danger: #ff8a7d;
+  --info: #86b08c;
+  --rx: #7dffa8;
+  --tx: #b6ff7d;
+
+  --scope-bg: #0a0d0b;
+  --scope-glow: 0.6;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    /* No explicit choice yet: follow the OS. Mirrors the light token set. */
+    color-scheme: light;
+    --bg: #f4f3ef;
+    --surface-1: #fbfaf7;
+    --surface-2: #ffffff;
+    --surface-3: #ebe9e3;
+    --fg: #1c1f23;
+    --fg-muted: #5b6470;
+    --fg-faint: #8a919b;
+    --border: rgba(0, 0, 0, 0.1);
+    --border-strong: rgba(0, 0, 0, 0.18);
+    --grid: rgba(0, 0, 0, 0.07);
+    --grid-strong: rgba(0, 0, 0, 0.14);
+    --selection: rgba(232, 149, 26, 0.25);
+    --accent: #e8951a;
+    --accent-text: #9a5b00;
+    --accent-dim: rgba(232, 149, 26, 0.14);
+    --scope-bg: #ffffff;
+    --scope-glow: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+  }
+}

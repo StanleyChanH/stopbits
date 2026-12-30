@@ -1,0 +1,22 @@
+{
+  "name": "StopBits — Serial Oscilloscope & Debugger",
+  "short_name": "StopBits",
+  "description": "Zero-install, bilingual serial oscilloscope and debugger for microcontrollers and sensors.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0f1214",
+  "theme_color": "#0f1214",
+  "lang": "en",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    {
+      "src": "./icons/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
