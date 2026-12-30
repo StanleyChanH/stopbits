@@ -18,7 +18,7 @@ jobs:
     name: Format · Lint · Typecheck · Test · Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Reads the pnpm version from package.json#packageManager.
       - uses: pnpm/action-setup@v4
